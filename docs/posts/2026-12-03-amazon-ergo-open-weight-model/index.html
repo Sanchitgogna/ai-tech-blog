@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon just gave away a 1.1-trillion-parameter model. The giveaway is the business model. — AI Tech Blog</title>
+<meta name="description" content="At re:Invent, Amazon released Ergo, a 1.1-trillion-parameter open-weights model built for coding agents, at $1/$3 per million tokens — and the real product may be the silicon underneath it.">
+<meta name="google-site-verification" content="4MUhNcNlNPyYluzPVYogVKaR7LILiH_Ma71ssnotuGM" />
+<link rel="stylesheet" href="/ai-tech-blog/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ai-tech-blog/">◈ AI Tech Blog</a>
+    <nav>
+      <a href="/ai-tech-blog/">Home</a>
+      <a href="/ai-tech-blog/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <p class="post-meta">3 December 2026 <a class="tag" href="/ai-tech-blog/tags/ai-news/">AI news</a><a class="tag" href="/ai-tech-blog/tags/open-source/">open source</a><a class="tag" href="/ai-tech-blog/tags/amazon/">Amazon</a><a class="tag" href="/ai-tech-blog/tags/ai-tools/">AI tools</a></p>
+  <h1 class="post-title">Amazon just gave away a 1.1-trillion-parameter model. The giveaway is the business model.</h1>
+  <p class="post-subtitle">Ergo is Amazon&#x27;s first open-weights frontier model — and the cheapest way to run it is on Amazon&#x27;s own chips.</p>
+  
+  <div class="post-body">
+<p>For years, Amazon has been the shop that sells everyone else&rsquo;s models. Bedrock is a shelf: Anthropic, Meta, Mistral, Cohere, whoever&rsquo;s hot this quarter. Amazon rents the shelf space and takes a cut.</p>
+<p>On Tuesday at re:Invent in Las Vegas, Amazon put its own product on the shelf — then gave the recipe away. Ergo is the company&rsquo;s first in-house open-weights frontier model, and it&rsquo;s a serious one: 1.1 trillion parameters in a mixture-of-experts design, with 55 billion active per token and a one-million-token context window, built for coding and long-running agent work.</p>
+<p>The weights are downloadable from Hugging Face under Amazon&rsquo;s own open-weights licence. You can fine-tune it, modify it, and build it into commercial products. That is the headline. But the headline isn&rsquo;t the whole story. The giveaway is the business model.</p>
+<h2>The price is the pitch</h2>
+<p>Ergo costs $1 per million input tokens and $3 per million output tokens on Bedrock&rsquo;s global routing. Amazon says it runs at more than 400 output tokens per second there, and up to 2,200 tokens per second on a new chip configuration called Trainium3SR, pairing its Trainium3 chip with a dedicated token-generation chip. That faster mode is still in limited preview, with pricing to be announced later.</p>
+<p>Those numbers put Ergo squarely in the cheap tier of the market we wrote about last month, when Meta&rsquo;s 10-cent model and Anthropic&rsquo;s $8 one launched on the same day. Amazon claims Ergo is 10 percent cheaper to run than Kimi K3.1 Pro — currently the strongest open model — and a tenth of the cost of Claude Opus 5.5 on one public coding benchmark.</p>
+<p>The benchmarking needs a careful read, as ever. Amazon says Ergo ranks first among <em>American</em> open-weight models on all seven coding benchmarks it reports, and first among <em>all</em> open-weight models on four of the seven. That careful wording is doing real work: on the head-to-heads that matter, Moonshot&rsquo;s Kimi K3.1 Pro still wins most of them. Peter DeSantis, the executive leading Amazon&rsquo;s AI efforts, was candid about the remaining gap in his briefing with WIRED: Ergo is &ldquo;not quite as good as the latest generation of closed-weight models, but it&rsquo;s close.&rdquo; His other line — &ldquo;we think this is the most capable open-weight model on day one&rdquo; — is the one Amazon will put on the slides.</p>
+<h2>The chip underneath is the point</h2>
+<p>Here&rsquo;s the part worth paying attention to. Ergo was pretrained on GPU clusters — Nvidia hardware, in other words — and only partly post-trained on Trainium. But it is <em>designed</em> to run on Trainium. The 2,200-tokens-per-second figure, the $1/$3 pricing, the whole economics of the thing: they only work on Amazon&rsquo;s own silicon.</p>
+<p>This is the mirror image of the story we covered in October, when AWS launched TorchNeuron to let PyTorch code migrate to Trainium with a single line. Then, the pitch was &ldquo;your code can run on our chips.&rdquo; Now the pitch is &ldquo;our best model runs fastest on our chips.&rdquo; Amazon spent years building the chip business quietly — Jeff Bezos told reporters this week that people are &ldquo;sleeping&rdquo; on it — and Ergo is the first model that makes the chip strategy visible to developers.</p>
+<p>It also arrives at a useful political moment. Chinese companies — DeepSeek, Alibaba, Moonshot — have dominated the open-weight space for two years. Just as Washington starts scrutinising access to Chinese-made models, Amazon is offering an American-built open alternative that runs on American-designed silicon. That is not a coincidence. It is positioning, and it&rsquo;s smart positioning.</p>
+<h2>&ldquo;Open&rdquo; with an asterisk</h2>
+<p>Before anyone plans a business on Ergo, read the licence. It is Amazon&rsquo;s own, not Apache or MIT, and the training data and pipeline stay proprietary — open weights, not open source. Coverage of the launch has also flagged a condition worth knowing: providers whose combined trailing-twelve-month gross revenue exceeds $20 million reportedly need to negotiate a separate written agreement with Amazon rather than relying on the licence terms alone.</p>
+<p>And then there&rsquo;s the small matter of size. The smallest download is 626 GB. The higher-precision versions run to 1.17 TB and 2.22 TB. This is a server-room model, not something you run on your laptop over the weekend. &ldquo;Downloadable&rdquo; is true. &ldquo;Democratised&rdquo; is a stretch — at least for self-hosting. For most developers, Ergo will be a Bedrock API call, which is exactly where Amazon wants you.</p>
+<h2>The takeaway</h2>
+<p>Ergo is genuinely good news for anyone building coding agents: a strong, cheap, openly downloadable model from a company with the infrastructure to keep it running. The open-weight race now has an American contender that isn&rsquo;t a lab begging for compute — it&rsquo;s the compute landlord itself.</p>
+<p>But the story isn&rsquo;t really about a model. It&rsquo;s about a cloud provider deciding that the cheapest way to sell you its chips is to give you the model that runs best on them. The weights are free. The inference, at scale, is not — and Amazon owns the checkout.</p>
+<p>That&rsquo;s not a criticism. It&rsquo;s the deal, stated plainly. Take the model, test it against your own pull requests, and check whether the 10-percent saving survives contact with your real workload. Just don&rsquo;t mistake the giveaway for charity. Amazon didn&rsquo;t join the open-weight race out of generosity. It joined because it finally has a chip worth running it on.</p>
+  </div>
+  <div class="sources"><h3>Sources</h3><ol><li>[WIRED](https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date)</li><li>[HackerNoon](https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet)</li><li>[SXF Brief](https://sxf.si/brief/)</li><li>[dev.to](https://dev.to/hassan_devs/amazon-ergo-the-cloud-giant-built-its-own-model-and-gave-away-the-keys-4b91)</li></ol></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>◈ AI Tech Blog — a daily publication on AI and technology.</p>
+    <p class="fine">Some posts contain affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices and availability change over time.</p>
+  </div>
+</footer>
+</body>
+</html>
