@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaFold mapped the cell&#x27;s parts. Now it&#x27;s guessing who flips the switches — 154 million times — AI Tech Blog</title>
+<meta name="description" content="Google DeepMind&#x27;s AlphaFold Kinome, released 10 December with EMBL-EBI, adds more than 150 million kinase predictions across six species to the AlphaFold Database. It is a hypothesis machine with unusually honest confidence scores, not a finished wiring diagram.">
+<meta name="google-site-verification" content="4MUhNcNlNPyYluzPVYogVKaR7LILiH_Ma71ssnotuGM" />
+<link rel="stylesheet" href="/ai-tech-blog/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ai-tech-blog/">◈ AI Tech Blog</a>
+    <nav>
+      <a href="/ai-tech-blog/">Home</a>
+      <a href="/ai-tech-blog/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <p class="post-meta">14 December 2026 <a class="tag" href="/ai-tech-blog/tags/ai-news/">AI news</a><a class="tag" href="/ai-tech-blog/tags/ai-research/">AI research</a><a class="tag" href="/ai-tech-blog/tags/google/">Google</a><a class="tag" href="/ai-tech-blog/tags/explainer/">explainer</a><a class="tag" href="/ai-tech-blog/tags/biotech/">biotech</a></p>
+  <h1 class="post-title">AlphaFold mapped the cell&#x27;s parts. Now it&#x27;s guessing who flips the switches — 154 million times</h1>
+  <p class="post-subtitle">AlphaFold Kinome ranks which kinase likely switches each protein on or off. The shortlist shrinks from 33 candidates to 12 — but researchers get the answers, not the model.</p>
+  
+  <div class="post-body">
+<p>AlphaFold&rsquo;s original trick was shape. Give it a protein sequence, get back the folded structure, skip months of lab work. But a structure is a still photograph, and a living cell is not a gallery of shapes. It is a switchboard, constantly flipping proteins on and off in response to hunger, stress, damaged DNA and instructions to grow or divide.</p>
+<p>The flipping is mostly done by enzymes called kinases. A kinase attaches a small chemical phosphate tag to a specific site on a target protein, and that tag can activate it, deactivate it or send it somewhere else. When that signalling goes wrong, the consequences include cancer, immune disorders and neurodegeneration, as <a href="https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/">EMBL notes</a>.</p>
+<p>Here is the embarrassing part. Scientists have catalogued hundreds of thousands of these phosphate sites, yet for more than 95% of them nobody knows which kinase does the flipping. We know where the switches are; we mostly do not know who operates them. Confirming one pairing definitively means a complex wet-lab assay, and the faster shortcut — testing kinases against short protein fragments called peptides — is still slow, expensive, and blind to how full-length proteins meet in three dimensions.</p>
+<p>That gap is what AlphaFold Kinome, introduced by <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">Google DeepMind on 10 December</a>, is built to fill. Built on AlphaFold 3, it models the kinase, the full-length target protein and the chemical cofactors the reaction needs together in 3D, then ranks every candidate kinase for a given site. Modelling the whole pair matters because kinases can grip targets at distant docking points, far from the tagged site — exactly what a peptide fragment cannot reveal.</p>
+<p>The headline number is a ranking, not an accuracy percentage. On held-out human sites, scored against all 372 active human serine and threonine kinases, the true kinase typically landed in the top 12. The peptide-screen baseline put it in the top 33. A biologist&rsquo;s shortlist of candidates to test shrinks by nearly two-thirds. That is not an answer; it is a much shorter queue of experiments.</p>
+<p>Just as important is what the model does when unsure. Every site gets a trust score across five tiers, from Very Low to Very High. The top four tiers cover roughly 80% of catalogued human sites, and in the Very High tier the true kinase reaches a median rank of 5. At the bottom, the model effectively abstains, flagging rankings nobody should lean on. Low trust also lined up with noisy lab measurements, warning researchers off artefacts as well as weak predictions.</p>
+<p>The strongest evidence is not the human benchmark. It is yeast. Kinome was trained only on human and mouse data, then asked about fission yeast, which diverged from mammals more than a billion years ago. With zero yeast training examples, it placed the true kinase at a median rank of 4 across all 109 active yeast kinases and recovered known signalling pathways from scratch. Then came a live-cell test: Sir Paul Nurse&rsquo;s laboratory at the Francis Crick Institute engineered yeast so an essential kinase, Ark1, could be switched off on demand. Within minutes, newly predicted Ark1 targets lost their phosphate tags, suggesting a broader role for Ark1 in cell division than the record showed.</p>
+<p>That experiment deserves credit and a caveat. It is a genuine check in living cells, not another held-out table. But it covers one kinase in one organism, run by collaborators on the paper, and the wider benchmarks are DeepMind&rsquo;s own, from a preprint not yet peer reviewed. <a href="https://www.techtimes.com/articles/332490/20261211/alphafold-kinome-debuts-median-kinase-shortlist-falls-33-12-weights-unreleased.htm">TechTimes&rsquo; read</a> of the preprint notes the test set held 617 human sites, and that the preprint calls the predictions mainly a hypothesis generator. A high rank is a lead, not proof — kinase and target must also share a tissue, compartment and moment, which chemistry alone cannot tell you.</p>
+<p>What researchers received on 10 December is data, not software. With EMBL-EBI, DeepMind released 154,683,151 precomputed predictions covering 548,045 sites and 1,303 kinases across humans, mice, fruit flies, nematode worms, budding yeast and fission yeast, free for non-commercial research in the AlphaFold Database. The weights and code were not released; the preprint says they will come with the final publication. As <a href="https://hol.org/blog/alphafold-kinome">HOL&rsquo;s sceptical summary</a> notes, nobody outside DeepMind can run Kinome on a seventh species or their own variant yet, and commercial users face a non-commercial licence. The release also covers serine and threonine sites only — 98–99% of phosphorylation events in human cells, but the excluded tyrosine kinases include medically important targets.</p>
+<p>None of that diminishes the direction of travel: from parts list to wiring diagram, from what proteins look like to how they regulate each other across a billion years of evolution. DeepMind frames it as a step towards a virtual cell — a long way off, with its uncertainty labelled on the way.</p>
+<p>For the 95% of switches with no known operator, biologists now have a ranked, confidence-scored shortlist instead of a shrug, including for neglected kinases and organisms where screening reagents do not exist. Months of screening become days of targeted experiments, if the rankings hold up in other labs. The next milestone is not more predictions. It is independent validation, peer review, and whether the weights ship. A map you can only look at is useful. A map you can redraw is science.</p>
+  </div>
+  <div class="sources"><h3>Sources</h3><ol><li>[Google DeepMind](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)</li><li>[EMBL](https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/)</li><li>[TechTimes](https://www.techtimes.com/articles/332490/20261211/alphafold-kinome-debuts-median-kinase-shortlist-falls-33-12-weights-unreleased.htm)</li><li>[HOL](https://hol.org/blog/alphafold-kinome)</li></ol></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>◈ AI Tech Blog — a daily publication on AI and technology.</p>
+    <p class="fine">Some posts contain affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices and availability change over time.</p>
+  </div>
+</footer>
+</body>
+</html>
