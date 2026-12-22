@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude&#x27;s cheapest setting now beats its old best. The expensive one is the trap. — AI Tech Blog</title>
+<meta name="description" content="Anthropic&#x27;s new Claude models are stronger at unchanged token prices, and Sonnet 5.6 is now the free-plan default. But independent testing shows the effort setting can multiply the cost of a task roughly eightfold for a much smaller gain in score.">
+<meta name="google-site-verification" content="4MUhNcNlNPyYluzPVYogVKaR7LILiH_Ma71ssnotuGM" />
+<link rel="stylesheet" href="/ai-tech-blog/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ai-tech-blog/">◈ AI Tech Blog</a>
+    <nav>
+      <a href="/ai-tech-blog/">Home</a>
+      <a href="/ai-tech-blog/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <p class="post-meta">23 December 2026 <a class="tag" href="/ai-tech-blog/tags/ai-news/">AI news</a><a class="tag" href="/ai-tech-blog/tags/ai-tools/">AI tools</a><a class="tag" href="/ai-tech-blog/tags/anthropic/">Anthropic</a><a class="tag" href="/ai-tech-blog/tags/claude/">Claude</a><a class="tag" href="/ai-tech-blog/tags/comparison/">comparison</a></p>
+  <h1 class="post-title">Claude&#x27;s cheapest setting now beats its old best. The expensive one is the trap.</h1>
+  <p class="post-subtitle">Opus 5.6 and Sonnet 5.6 cost the same per token as the models they replace. The real price is hiding in a dial most people will leave on the wrong setting.</p>
+  
+  <div class="post-body">
+<p>The most useful number in Anthropic&rsquo;s Claude launch is not at the top of the chart. It is at the bottom of the settings menu.</p>
+<p>Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December at exactly the token prices of the models they replace. Opus is US$4 per million input tokens and US$20 per million output tokens. Sonnet is half that, at US$2 and US$10. Sonnet 5.6 is also now the default model on Claude&rsquo;s free plan, which is the part most people will actually feel: a stronger model, in the account they already have, without a new subscription. <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic&rsquo;s announcement</a> puts both models on all paid plans too, with usage limits up to doubled on eligible paid plans until 3 January.</p>
+<h2>Low is the new max</h2>
+<p>Claude runs at five effort levels, from low to max. Higher effort means more thinking, tool use, tokens and waiting. The token price does not change. The bill for the job does.</p>
+<p><a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">Artificial Analysis</a>, which tests models independently, put Opus 5.6 at 65 on its Intelligence Index at max effort, up 10 points from Opus 5.5 and three points clear of the previous leader. That is the headline Anthropic would like you to remember.</p>
+<p>The more interesting result sits underneath it. Opus 5.6 on low scores 59, which is already four points ahead of Opus 5.5 running at max. And it does that for about US$1.42 per benchmark task, against US$12.22 for the older model at max — roughly 12% of the cost. The savings, Artificial Analysis notes, do not come from a price cut. They come from the new model using fewer tokens to get the job done.</p>
+<p>Yesterday&rsquo;s best Claude, pushed as hard as it would go, is now beaten by today&rsquo;s Claude barely trying.</p>
+<h2>The last six points cost eight times as much</h2>
+<p>Max is a specialist tool sitting in the same menu as the everyday one.</p>
+<p>Going from low to max on Opus 5.6 lifts the index score from 59 to 65. Six points is a real gain, especially on the hardest coding and science tasks, where Artificial Analysis found the biggest improvements over Opus 5.5. But the cost per task climbs from about US$1.42 to more than US$11. The last stretch of intelligence is by far the most expensive, and it is bought with time as well as money.</p>
+<p>The token price is the sticker on the pump. Effort decides how much fuel the car burns. Default to maximum for routine work — summarising, tidying code, drafting emails — and you pay frontier prices for jobs a cheaper setting already handles better than last month&rsquo;s flagship.</p>
+<p>So start low. Move up when the task is genuinely hard, when a wrong answer is expensive, or when the cheaper run has visibly failed. Treat max like a senior specialist&rsquo;s hourly rate: worth it, occasionally, and a strange choice for making tea.</p>
+<p>Sonnet 5.6 makes the same point from the other direction. At high effort it scored 54 for about US$1.40 a task, and its xhigh setting beat Opus 5.5 at max for roughly 23% of that model&rsquo;s cost per task. For high-volume work, the smaller model at a sensible setting is often simply the correct one.</p>
+<h2>Stronger, but not stronger at everything</h2>
+<p>Nor is it a clean sweep. Artificial Analysis found both new models scoring below their predecessors on AA-Briefcase, its agentic knowledge-work evaluation, with mixed results on another document task. Opus 5.6 still hallucinated on 31% of questions in its factual-recall test at max effort, even though that is a large improvement on Opus 5.5&rsquo;s 50%. Better is not the same as trustworthy. If the answer matters, you still check it.</p>
+<p>New guardrails will also occasionally block legitimate work. Anthropic says its safeguards across biology, cybersecurity, cryptography and a narrow slice of AI research are deliberately conservative at launch, with some requests redirected to an earlier model. If Claude suddenly feels like an older, weaker model mid-conversation, it may literally be one.</p>
+<h2>The 3D party trick has fine print</h2>
+<p>The showpiece is Claude 3D Builds, a beta that turns a description into an editable 3D model you can refine and export for building or 3D printing. It sits on the Pro, Max and Ultra plans, not the free tier that just got Sonnet 5.6. On BenchCAD 2.1 with tools, Anthropic reports Opus 5.6 at 91.4%, up from 65.3% for Opus 5.5.</p>
+<p>But <a href="https://latent.tokyo/en/articles/2026-12-22-claude-opus-sonnet-5-6">LATENT&rsquo;s close reading of the documentation</a> is a useful cold shower: the stress test covers one part at a time, and leaves out joints, tipping and sudden impacts. Anthropic advises testing load-bearing parts in real life and getting a qualified person to review anything whose failure could hurt someone. Claude can sketch the bracket. It cannot certify the bracket.</p>
+<h2>What to actually do with this</h2>
+<p>If you use Claude for free, you have already been upgraded. Try the task that used to disappoint you.</p>
+<p>If you pay, or build on the API, audit your effort settings before anything else. That dial now matters more than the choice between last month&rsquo;s model and this month&rsquo;s.</p>
+<p>The frontier did not just get smarter this week. It got cheaper to use well, and more expensive to use lazily. Which of those you experience is, for once, mostly up to you.</p>
+  </div>
+  <div class="sources"><h3>Sources</h3><ol><li>[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)</li><li>[Artificial Analysis](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6)</li><li>[LATENT](https://latent.tokyo/en/articles/2026-12-22-claude-opus-sonnet-5-6)</li></ol></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>◈ AI Tech Blog — a daily publication on AI and technology.</p>
+    <p class="fine">Some posts contain affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices and availability change over time.</p>
+  </div>
+</footer>
+</body>
+</html>
