@@ -29,7 +29,7 @@ Nor did the warning light save the design. Meta had not shown with empirical evi
 
 The judgment also pointed to misuse that had already happened, citing reporting of hundreds of women secretly filmed with camera glasses, with footage shared in a Telegram group of more than 30,000 members, [TechCentral reported](https://techcentral.co.za/dutch-court-bans-meta-smart-glasses/289852/).
 
-Consumentenbond spokeswoman Mirjam de Witte was blunter, telling Reuters that people call them "pervert glasses" and describing app groups where men post pictures and videos of women in bikinis. The court's logic is hard to dodge: if a product makes covert recording easy, looks ordinary while doing it, and sells at mass-market scale, large-scale privacy violations are foreseeable, not freak accidents.
+Consumentenbond's Mirjam de Witte told Reuters people call them "pervert glasses", citing app groups posting pictures of women in bikinis. The court's logic is hard to dodge: if a product makes covert recording easy, looks ordinary while doing it, and sells at mass-market scale, large-scale privacy violations are foreseeable, not freak accidents.
 
 Scale matters. Meta shipped 7.4 million pairs of AI glasses in 2025, about 85% of the global total, according to Omdia figures cited by TechCentral; around 18% went to Western Europe. This is no longer a novelty gadget. It is eyewear — and that ordinariness is both the product goal and the legal problem. Because any ordinary-looking pair might contain a camera, the court reasoned, people can no longer be sure they are unobserved.
 
@@ -39,7 +39,7 @@ The second half reaches past the shop shelf: Meta must stop processing recording
 
 The court found it implausible that everyone filmed had consented, and said Meta had not explained what other legal basis it relied on. The wearer's permission covers the wearer; it does not magically extend to everyone who walks through the frame.
 
-Meta must confirm in writing by 17 January 2027 how it has complied. Penalties of €100,000 a day can run from 18 January, capped at €10 million per order — Corporate INTL reads the three orders as up to €30 million combined, while the court's press summary gives a single €10 million cap. For Meta, the precedent matters more than the money.
+Meta must confirm compliance in writing by 17 January 2027. Penalties of €100,000 a day can run from 18 January, capped at €10 million per order — Corporate INTL reads the three orders as up to €30 million combined, while the court's press summary gives a single €10 million cap. For Meta, the precedent matters more than the money.
 
 The limits matter too. This is an interim ruling, not a final judgment after a full trial. It applies in the Netherlands, not across Europe. Claims against EssilorLuxottica, which makes and distributes the Ray-Ban and Oakley glasses, were dismissed. Existing owners can keep wearing theirs, although the data order could affect uploads and the AI assistant.
 
