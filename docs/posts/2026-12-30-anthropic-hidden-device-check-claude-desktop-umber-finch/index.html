@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic hid a device check in Claude Desktop. Enterprise users were exempt. You weren&#x27;t. — AI Tech Blog</title>
+<meta name="description" content="For twelve days, Claude Desktop quietly inspected some people&#x27;s computers for signs of account fraud. Anthropic has switched it off — but how it was shipped tells you whose trust the company protects first.">
+<meta name="google-site-verification" content="4MUhNcNlNPyYluzPVYogVKaR7LILiH_Ma71ssnotuGM" />
+<link rel="stylesheet" href="/ai-tech-blog/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ai-tech-blog/">◈ AI Tech Blog</a>
+    <nav>
+      <a href="/ai-tech-blog/">Home</a>
+      <a href="/ai-tech-blog/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <p class="post-meta">30 December 2026 <a class="tag" href="/ai-tech-blog/tags/ai-news/">AI news</a><a class="tag" href="/ai-tech-blog/tags/anthropic/">Anthropic</a><a class="tag" href="/ai-tech-blog/tags/claude/">Claude</a><a class="tag" href="/ai-tech-blog/tags/privacy/">privacy</a><a class="tag" href="/ai-tech-blog/tags/ai-tools/">AI tools</a><a class="tag" href="/ai-tech-blog/tags/how-to/">how-to</a></p>
+  <h1 class="post-title">Anthropic hid a device check in Claude Desktop. Enterprise users were exempt. You weren&#x27;t.</h1>
+  <p class="post-subtitle">The anti-fraud test is off and the data is being deleted. The encrypted file, the missing off switch and who got left out are the story.</p>
+  
+  <div class="post-body">
+<p>The worst software updates are the ones you learn about because a stranger took the app apart. That happened to Claude Desktop this week. Developers found an encrypted file in the app called <code>umber-finch.bin</code>, opened it, and published what it could do. Anthropic confirmed it was real, turned the test off, and shipped updates on 28 December with the module removed. The short version is reassuring. The longer version is not.</p>
+<h2>What Anthropic says happened</h2>
+<p>According to <a href="https://aitoolsthisweek.com/claude-desktop-device-check">Anthropic&rsquo;s own explanation, summarised by AI Tools This Week</a>, this was a fraud-prevention test that ran from 15 to 27 December on fewer than 10% of Free, Pro, Max and Ultra accounts. The target was account abuse: fake accounts created in bulk and resold to banned users, or to people in regions Anthropic does not support.</p>
+<p>It did not, Anthropic says, read chats, documents or anything typed. It collected device-level material: hashed machine identifiers and security-chip keys, hardware details, operating system, disk-encryption and antivirus status, network type including VPN or proxy use, time zone, language and country, and whether the computer was accessed remotely or managed by an employer or school.</p>
+<p>The test is off and the data is being deleted, except where the law requires Anthropic to keep it. Similar code in the iOS and Android apps is also off. So far, so ordinary: device fingerprinting for fraud is standard practice. If that were the whole story, there would be no story.</p>
+<h2>What the file could do is wider than what Anthropic says it did</h2>
+<p>Researchers who opened the module ran it offline and got 136 fields from 153 system queries, <a href="https://www.ghacks.net/2026/12/29/claude-desktop-umber-finch-device-check/">gHacks reports</a>. That list reached further: debugger and virtual-machine indicators, loaded modules compared against injection tools, Secure Boot, TPM and BitLocker status, hosts-file changes, proxy and remote-access settings, and counts of keyboard and mouse activity over five seconds — counts only, not which keys were pressed.</p>
+<p>Two caveats cut in Anthropic&rsquo;s favour. Capability is not collection: in the one real server exchange made public, captured on 25 December, Anthropic asked for 26 checks, not 136, and <a href="https://news.sulat.com/2026/12/28/claude-desktop-device-check/">Sulat</a> found no capture showing all 136 sent. And having the file does not mean the check ran; it needed a server key, and only some accounts were selected.</p>
+<p>But Anthropic wrote the sentence it cannot walk back: the code &ldquo;was broader than the test required, and could have allowed for access to data that we did not collect.&rdquo;</p>
+<p>Users were asked to trust not just what was collected, but what encrypted code <em>could</em> have collected, from a server-side list that could change each run.</p>
+<h2>No notice, no switch</h2>
+<p>The check had no user-facing off switch, and turning off analytics did not stop it. Sulat searched Anthropic&rsquo;s privacy policy for keyboard, mouse, hardware, antivirus and fingerprinting; none of those words appear. The policy covers device type, operating system, time zone, internet address and &ldquo;probabilistic identifiers&rdquo;, and says data is used to investigate fraud — a general umbrella under which a 136-field device inspection apparently fits.</p>
+<p>Addy Osmani, who works on Claude Code at Anthropic and confirmed the test on 27 December, said he was not involved in shipping it, pushed for it to be turned off once he learned of it, and felt it was &ldquo;overzealous in what was being collected&rdquo;. George Kurtz, who runs CrowdStrike — which announced a security add-on for Claude Cowork, part of this same app, in November — put it this way: &ldquo;Trust. Earned in drips. Lost in buckets. That&rsquo;s one big bucket.&rdquo;</p>
+<h2>Notice who was exempt</h2>
+<p>Read who was <em>not</em> in the test: Team and Enterprise accounts, API accounts, Claude Code in the terminal, Claude for Government, and Claude on third-party platforms.</p>
+<p>Every customer with a contract or compliance team was left alone. The experiment ran on personal accounts. A personal plan on a work computer may have been included, so your employer&rsquo;s machine could have been inspected because you signed in with your own account.</p>
+<p>That is not a conspiracy; it is the path of least resistance. Enterprise customers would have noticed and had contractual grounds to act. Individuals mostly would not notice — and didn&rsquo;t. For a company that built its brand on being the careful, safety-first lab, care apparently scales with contract size.</p>
+<h2>What to do</h2>
+<p>Update the app: stable channel 20.3155.2 or later, latest 20.9373.0 or later, staggered 19.39161.8 or later. Version 20.3155.1 still has it. Check the About screen rather than trusting the auto-updater, especially on Linux or a work-managed machine.</p>
+<p>Claude in a browser cannot read your machine ID or security chip, though websites can still fingerprint a browser. If your account was suspended this month, appeal: Anthropic has acknowledged some legitimate accounts were caught in its anti-abuse push, though it has not said whether this test caused any bans. Nor is it clear whether a more transparent version returns, though Osmani&rsquo;s promise to share more if this becomes part of abuse prevention suggests one probably will.</p>
+<p>Fine. Fraud is real, account farms are real, and no company must let resellers strip-mine its service. But there is a version of this that starts with a public explanation, a privacy policy naming what is collected, and a switch for people who would rather not. Anthropic skipped all three, encrypted the evidence, and exempted the customers who could have pushed back.</p>
+<p>The test is off. That lesson is still running.</p>
+  </div>
+  <div class="sources"><h3>Sources</h3><ol><li>[gHacks](https://www.ghacks.net/2026/12/29/claude-desktop-umber-finch-device-check/)</li><li>[Sulat](https://news.sulat.com/2026/12/28/claude-desktop-device-check/)</li><li>[AI Tools This Week](https://aitoolsthisweek.com/claude-desktop-device-check)</li></ol></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>◈ AI Tech Blog — a daily publication on AI and technology.</p>
+    <p class="fine">Some posts contain affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices and availability change over time.</p>
+  </div>
+</footer>
+</body>
+</html>
