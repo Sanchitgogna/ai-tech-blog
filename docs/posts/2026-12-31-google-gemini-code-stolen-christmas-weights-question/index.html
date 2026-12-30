@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Someone stole Gemini code over Christmas. Google won&#x27;t say if they got the model. — AI Tech Blog</title>
+<meta name="description" content="Google confirmed an attacker copied code from Gemini 4 Hydrogen and Carbon on 24 and 25 December. Whether the trained weights went too is the difference between an embarrassment and a jailbroken frontier model in the wild — and Google is not saying.">
+<meta name="google-site-verification" content="4MUhNcNlNPyYluzPVYogVKaR7LILiH_Ma71ssnotuGM" />
+<link rel="stylesheet" href="/ai-tech-blog/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ai-tech-blog/">◈ AI Tech Blog</a>
+    <nav>
+      <a href="/ai-tech-blog/">Home</a>
+      <a href="/ai-tech-blog/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <p class="post-meta">31 December 2026 <a class="tag" href="/ai-tech-blog/tags/ai-news/">AI news</a><a class="tag" href="/ai-tech-blog/tags/google/">Google</a><a class="tag" href="/ai-tech-blog/tags/gemini/">Gemini</a><a class="tag" href="/ai-tech-blog/tags/cybersecurity/">cybersecurity</a><a class="tag" href="/ai-tech-blog/tags/ai-safety/">AI safety</a></p>
+  <h1 class="post-title">Someone stole Gemini code over Christmas. Google won&#x27;t say if they got the model.</h1>
+  <p class="post-subtitle">An employee credential, a test environment and two frontier models. The one word Google keeps avoiding is &quot;weights&quot;.</p>
+  
+  <div class="post-body">
+<p>The most expensive things in AI are no longer kept in a vault. They are kept in a test environment, behind somebody&rsquo;s login.</p>
+<p>That is the uncomfortable lesson from Google&rsquo;s disclosure on 29 December. On 24 and 25 December, an attacker got into what Google calls a &ldquo;standalone cloud testing environment hosting Gemini models&rdquo; and, in the company&rsquo;s own words, &ldquo;exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models&rdquo; — <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?ref=syncroma.com">Gemini 4 Hydrogen and Gemini 4 Carbon</a>.</p>
+<p>Christmas Day. An employee credential. The oldest door in security, usable at the worst possible time of year.</p>
+<h2>What Google says did not happen</h2>
+<p>The reassuring part is genuinely reassuring, as far as it goes. Google says its security teams blocked the attacker&rsquo;s access. It reports no signs of model tampering, no insider involvement, and no unauthorised access to customer, user or training data. It has seen no indication the attacker reached other models, &ldquo;including our unreleased, next-generation offerings&rdquo;, and products are operating normally. If you use Gemini, Google is not asking you to do anything.</p>
+<p>Parent company Alphabet also filed a Form 8-K with the US Securities and Exchange Commission on 29 December, under Item 1.05 — the section for cybersecurity incidents a company has determined are material to investors. <a href="https://syncroma.com/en-google-gemini-4-code-stolen-hydrogen-carbon-christmas-hack/">Syncroma&rsquo;s comparison of the two documents</a> found the filing repeats the blog post almost word for word: same dates, same credential, same two models, same absence of tampering or data access. No financial impact figure. No quantity of code.</p>
+<h2>The question Google is not answering</h2>
+<p>Here is the whole story, and it fits in one word: weights.</p>
+<p>A model&rsquo;s weights are the numbers it learns during training. They are, functionally, the model. Code is the software around it — the serving stack, the evaluation harnesses, the training machinery. Steal the code and you learn how Google builds and runs Gemini, which is valuable, but you cannot run a copy of it. Steal the weights and, with enough computing power, you can run the model yourself, modify it, and strip out the safeguards Google applies to everyone else.</p>
+<p>Google says &ldquo;copies of code&rdquo;. It does not say weights were taken. It also does not say they were not. <a href="https://thecitingcompany.com/news/google-gemini-4-carbon-hydrogen-code-stolen">The Citing Company notes neither the blog post nor the SEC filing addresses the question</a>, and Google has not described which files were copied, how many, or whether they match the versions customers use today.</p>
+<p>That silence may be legitimate. There is a law-enforcement investigation — Google says it is working with law enforcement to identify the attacker — and companies under investigation say as little as they can. A person familiar with the investigation told the Financial Times that recreating either model from the stolen code would be &ldquo;hard&rdquo;, which hints at code rather than a ready-to-run model. But a hint from an unnamed source is not a confirmation.</p>
+<p>Until Google says the word &ldquo;weights&rdquo; in either direction, everyone is pricing in a worst case they cannot check.</p>
+<h2>Why Carbon makes this worse</h2>
+<p>Carbon is not the model you would pick for a theft. Google unveiled Gemini 4 Carbon on 28 October, initially only to a select group of cybersecurity defence companies, precisely because it stands out at finding vulnerabilities. Hydrogen, launched on 12 November for everyday and agentic work, had already been replaced by Helium on 18 December — a week before the intrusion. Carbon was still Google&rsquo;s high-end reasoning model.</p>
+<p>So the attacker did not just take code from a retired workhorse. They took code from the model Google itself treats as dual-use enough to gate. If any of that capability is reproducible from what left the building, the safeguards conversation changes completely. That is a conditional, not a conclusion — but it is why experts quoted in the press, including Paul Spain of Gorilla Cyber Security and Isaac Evans of Semgrep, called this likely the first publicly disclosed theft of code from a major AI company.</p>
+<p>Mistral, notably, disclosed a testing-environment incident two days earlier; whether the two are related is unknown. Production gets the scrutiny. Test systems get the crown jewels.</p>
+<h2>Not a one-off, Google says</h2>
+<p>Google goes out of its way to say it has seen &ldquo;a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies&rdquo;. Distillation is the polite version of theft: hammer a strong model with prompts and train a cheaper copy on its answers.</p>
+<p>Read that again and the Christmas intrusion looks less like bad luck and more like the one attempt that worked, in a year of attempts. Google lists its defences — automated detection, anti-distillation sampling, rapid account enforcement, its Secure AI Framework — and calls for &ldquo;collective defense&rdquo; across the industry.</p>
+<h2>What to watch</h2>
+<p>Three things will settle how big this was: whether Google ever says plainly whether weights were included; whether Alphabet amends its 8-K with an impact assessment; and whether investigators name a suspect. Google has not, and reports of FBI involvement remain unconfirmed by the bureau itself.</p>
+<p>2026 was the year frontier models became things governments switch off and agents started doing real work. It ends with a reminder that the models themselves are now worth stealing — and that the weakest part of the fortress is still a login.</p>
+  </div>
+  <div class="sources"><h3>Sources</h3><ol><li>[Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?ref=syncroma.com)</li><li>[Syncroma](https://syncroma.com/en-google-gemini-4-code-stolen-hydrogen-carbon-christmas-hack/)</li><li>[The Citing Company](https://thecitingcompany.com/news/google-gemini-4-carbon-hydrogen-code-stolen)</li><li>[Open Loop News](https://openloopnews.com/news/google-gemini-4-code-stolen-christmas-intrusion/)</li></ol></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>◈ AI Tech Blog — a daily publication on AI and technology.</p>
+    <p class="fine">Some posts contain affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices and availability change over time.</p>
+  </div>
+</footer>
+</body>
+</html>
