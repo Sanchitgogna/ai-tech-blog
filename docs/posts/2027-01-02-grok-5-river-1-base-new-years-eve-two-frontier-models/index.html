@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok 5 trained on 220,000 GPUs. A four-person team answered the same day — and gave its model away. — AI Tech Blog</title>
+<meta name="description" content="SpaceX Super Intelligence opened Grok 5 in beta on 31 December: 1.8 trillion parameters, 100 trillion tokens, 220,000 GPUs for 11 days. The same day, River AI — founded by an xAI co-founder — published River-1-Base, a 2.66-trillion-parameter open-weight model it says four people built in about 60 days for roughly US$7.5 million. The gap between those two sentences is where AI competition now lives.">
+<meta name="google-site-verification" content="4MUhNcNlNPyYluzPVYogVKaR7LILiH_Ma71ssnotuGM" />
+<link rel="stylesheet" href="/ai-tech-blog/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ai-tech-blog/">◈ AI Tech Blog</a>
+    <nav>
+      <a href="/ai-tech-blog/">Home</a>
+      <a href="/ai-tech-blog/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <p class="post-meta">2 January 2027 <a class="tag" href="/ai-tech-blog/tags/ai-news/">AI news</a><a class="tag" href="/ai-tech-blog/tags/comparison/">comparison</a><a class="tag" href="/ai-tech-blog/tags/open-source/">open source</a><a class="tag" href="/ai-tech-blog/tags/grok/">Grok</a><a class="tag" href="/ai-tech-blog/tags/ai-models/">AI models</a></p>
+  <h1 class="post-title">Grok 5 trained on 220,000 GPUs. A four-person team answered the same day — and gave its model away.</h1>
+  <p class="post-subtitle">Two frontier models landed on New Year&#x27;s Eve. One is a closed beta behind a US$200 subscription. The other is a 5-terabyte download anyone can take.</p>
+  
+  <div class="post-body">
+<p>New Year&rsquo;s Eve is normally when tech companies go quiet. This year, two of them dropped frontier models on the same day, and the contrast is almost too neat.</p>
+<p>On one side: SpaceX Super Intelligence opened <a href="https://techpastweek.com/blog/spacexsi-grok-5-beta-1-8-trillion-looped-transformer">Grok 5 in beta</a> on 31 December. It is a 1.8-trillion-parameter &ldquo;looped transformer&rdquo; — tokens run through a shared block of layers several times, buying depth without as many parameters. SpaceXSI says it trained on 100 trillion tokens using 220,000 Nvidia GPUs in 11 days. Access is limited to Ultra subscribers at US$200 a month, invited testers, and a small set of enterprise API customers, with no general release date.</p>
+<p>On the other side: River AI published <a href="https://dealroom.co/news/186100-river-ai-s-2-66t-parameter-open-model-built-by-four-people-in-60-days/">River-1-Base</a> the same day. River was founded by Igor Babuschkin, a co-founder of xAI — the company that became SpaceXSI. Its model is bigger on paper, 2.66 trillion parameters, and the complete weights are sitting on Hugging Face for anyone to download. River says a team of four built it end to end in roughly 60 days, training on 2,304 Nvidia GB300 GPUs and 15.42 trillion tokens.</p>
+<p>Do the arithmetic on the two training runs and the story sharpens. Grok 5&rsquo;s claimed run is about 58 million GPU-hours. River puts its run at roughly 1.38 million GPU-hours, which it prices at about US$7.5 million at an example market rate. That is a roughly 42-to-1 difference in compute, for models released within hours of each other, by people who used to work at the same company.</p>
+<h2>What each side is actually selling</h2>
+<p>Grok 5 is a product, pitched at coding, engineering and knowledge work. SpaceXSI&rsquo;s headline claim is that it beats every public model on real-world SpaceX and Tesla engineering tests, including a rocket guidance suite where it scored 94.8% against Grok 4.7&rsquo;s 33.1%. Those are the company&rsquo;s own tests. The independent scoreboard is more measured: Artificial Analysis puts Grok 5 fourth on its Intelligence Index at 60, behind Claude Opus 5.6 at 65, Claude Fable 5.2 at 62 and GPT-6.3 Astra at 61. It does lead the AA-Briefcase test of long-running agentic work. API list pricing is US$2 per million input tokens and US$6 per million output, halved during the beta.</p>
+<p>River-1-Base is not a product. It is a base model: it completes text and code, does not follow instructions, and has no chat behaviour until someone post-trains it. Its trick is sparsity. All 62 layers route each token to just 16 of 1,536 experts, so only 52.8 billion of its 2.66 trillion parameters are active per token — a 50-to-1 ratio River calls the highest of any public model of its kind — plus 235 billion parameters of &ldquo;Engram&rdquo; lookup memory in ordinary RAM. The context window is one million tokens. The licence allows unrestricted commercial use and redistribution, with one string: any distributed derivative must carry &ldquo;River&rdquo; in its name.</p>
+<h2>The honest caveats, both ways</h2>
+<p>Neither set of numbers should be taken at face value, and both companies&rsquo; figures are self-reported.</p>
+<p>For Grok 5, the training claims come from SpaceXSI and are unverified. Its engineering benchmarks are its own, its model card is still promised rather than published, and even the context window is described inconsistently: 576,000 tokens in the developer docs, a one-million-token option after the beta in the launch post. Fourth place independently is a credible opening, not the broad lead the launch post implies.</p>
+<p>For River, every benchmark is River&rsquo;s own: 59.91% on SWE-bench Verified Func against 44.40% for DeepSeek-V4-Pro-Base, 82.18% on MATH against 71.24%, on roughly half DeepSeek&rsquo;s token count. Impressive — and unreproduced. River is candid about weaknesses: a quarter of the expert units in its first twenty layers stayed dormant, and closed-book trivia and non-English recall trail DeepSeek. Verification is expensive, too: at about five tebibytes across 254 files, checking the claims belongs to labs with serious racks. <a href="http://aifrontierpost.com/articles/river-1-base-2-66t-open-weights-dec31/">AI Frontier Post noted</a> that r/LocalLLaMA&rsquo;s top response was a demand for independent benchmarks. Healthy, and so far unanswered.</p>
+<h2>Why the pairing matters</h2>
+<p>The easy reading is &ldquo;open beats closed&rdquo; or the reverse. The real one is about what is scarce.</p>
+<p>SpaceXSI&rsquo;s moat is scale and distribution: a gigantic training fleet, proprietary SpaceX and Tesla engineering tasks, and products waiting to absorb the model. River&rsquo;s bet is that efficiency has compressed frontier training costs so far that four people and a US$7.5 million run can produce a base model worth building on — and that giving it away beats gating it. <a href="https://dealroom.co/news/186100-river-ai-s-2-66t-parameter-open-model-built-by-four-people-in-60-days/">Dealroom&rsquo;s framing</a> is that the edge is shifting from raw compute budgets toward how much a model learns per token.</p>
+<p>Both can be true at once, because they are selling different things. Grok 5 sells a finished, opinionated worker you rent by the token. River-1-Base sells — well, gives away — a foundation you own and finish yourself. The first suits anyone who wants capability today. The second suits anyone who does not want their core system to be someone else&rsquo;s pricing decision.</p>
+<p>What to watch in January is not another launch post. It is whether independent evaluators reproduce River&rsquo;s scores, whether anyone ships a post-trained derivative with &ldquo;River&rdquo; in the name, and whether Grok 5&rsquo;s engineering edge survives contact with customers&rsquo; actual codebases. Two models, one day, opposite theories of how AI gets built. 2027 gets to grade both.</p>
+  </div>
+  <div class="sources"><h3>Sources</h3><ol><li>[TechPastWeek](https://techpastweek.com/blog/spacexsi-grok-5-beta-1-8-trillion-looped-transformer)</li><li>[Supercharged Daily](https://superchargeddaily.com/dispatch/spacexsi-publishes-grok-5-benchmarks-and-pricing-as-beta-opens-to-applicants.html)</li><li>[Dealroom](https://dealroom.co/news/186100-river-ai-s-2-66t-parameter-open-model-built-by-four-people-in-60-days/)</li><li>[AI Frontier Post](http://aifrontierpost.com/articles/river-1-base-2-66t-open-weights-dec31/)</li></ol></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>◈ AI Tech Blog — a daily publication on AI and technology.</p>
+    <p class="fine">Some posts contain affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices and availability change over time.</p>
+  </div>
+</footer>
+</body>
+</html>
